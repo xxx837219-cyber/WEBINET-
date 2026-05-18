@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html</title>
+</head>
+<body>
+   <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WEBINET</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Cairo',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#000;
+  color:white;
+}
+
+/* HEADER */
+
+header{
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  background:rgba(0,0,0,0.95);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  z-index:1000;
+  border-bottom:2px solid silver;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  width:50px;
+  height:50px;
+}
+
+.logo h1{
+  color:silver;
+  font-size:30px;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 10px;
+  transition:0.3s;
+  font-size:17px;
+}
+
+nav a:hover{
+  color:silver;
+}
+
+/* SEARCH */
+
+.search-box{
+  display:flex;
+  gap:10px;
+}
+
+.search-box input{
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:#111;
+  color:white;
+  outline:none;
+}
+
+.search-box button{
+  padding:10px 15px;
+  border:none;
+  border-radius:20px;
+  background:silver;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* CART BUTTON */
+
+.cart-btn{
+  position:fixed;
+  top:95px;
+  left:20px;
+  width:65px;
+  height:65px;
+  background:silver;
+  color:black;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-decoration:none;
+  font-size:28px;
+  z-index:999;
+  box-shadow:0 0 20px rgba(192,192,192,0.4);
+  transition:0.3s;
+}
+
+.cart-btn:hover{
+  transform:scale(1.1);
+  background:white;
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1518770660439-4636190af475') center/cover fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero h2{
+  font-size:75px;
+  color:silver;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:24px;
+  color:#ddd;
+  margin-bottom:25px;
+}
+
+.btn{
+  background:silver;
+  color:black;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  display:inline-block;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:white;
+}
+
+/* SECTIONS */
+
+section{
+  padding:100px 10%;
+}
+
+.title{
+  text-align:center;
+  color:silver;
+  font-size:42px;
+  margin-bottom:40px;
+}
+
+.box{
+  background:#111;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  color:#ccc;
+  line-height:1.9;
+}
+
+/* PRODUCTS */
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 20px rgba(192,192,192,0.5);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+  text-align:center;
+}
+
+.card-content h3{
+  color:silver;
+  margin-bottom:10px;
+}
+
+.price{
+  margin:12px 0;
+  font-size:18px;
+  font-weight:bold;
+}
+
+/* CART SECTION */
+
+.cart-section{
+  background:#111;
+  padding:40px;
+  border-radius:25px;
+}
+
+.cart-products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.cart-item{
+  background:#1a1a1a;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  border:1px solid silver;
+}
+
+.cart-item h3{
+  color:silver;
+  margin-bottom:10px;
+}
+
+/* PAYMENT */
+
+.payments{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.pay{
+  background:#111;
+  border:1px solid silver;
+  padding:15px 25px;
+  border-radius:15px;
+  color:silver;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #222;
+  color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- زر السلة -->
+
+<a href="#cart" class="cart-btn">🛒</a>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+<img src="https://cdn-icons-png.flaticon.com/512/1041/1041885.png">
+
+<h1>WEBINET</h1>
+
+</div>
+
+<nav>
+
+<a href="#home">الرئيسية</a>
+<a href="#about">من نحن</a>
+<a href="#electronics">الأجهزة</a>
+<a href="#accessories">الإكسسوارات</a>
+<a href="#payment">الدفع</a>
+<a href="#help">المساعدة</a>
+
+</nav>
+
+<div class="search-box">
+
+<input type="text" placeholder="ابحث عن منتج">
+
+<button>بحث</button>
+
+</div>
+
+</header>
+
+<!-- الرئيسية -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h2>WEBINET</h2>
+
+<p>
+أفضل متجر للأجهزة الإلكترونية والإكسسوارات الحديثة
+</p>
+
+<a href="#electronics" class="btn">تسوق الآن</a>
+
+</div>
+
+</section>
+
+<!-- من نحن -->
+
+<section id="about">
+
+<h2 class="title">من نحن</h2>
+
+<div class="box">
+
+ويبي نت متجر إلكتروني متخصص ببيع الأجهزة الإلكترونية
+مثل اللابتوبات والتابلت والهواتف الذكية والساعات الذكية
+والإكسسوارات الحديثة بأفضل الأسعار والجودة العالية.
+
+</div>
+
+</section>
+
+<!-- الأجهزة -->
+
+<section id="electronics">
+
+<h2 class="title">الأجهزة الإلكترونية</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+
+<div class="card-content">
+
+<h3>لابتوب</h3>
+
+<p>لابتوب قوي للدراسة والعمل والألعاب.</p>
+
+<div class="price">650 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+<div class="card-content">
+
+<h3>هاتف ذكي</h3>
+
+<p>هاتف حديث بكاميرا احترافية.</p>
+
+<div class="price">299 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+
+<div class="card-content">
+
+<h3>تابلت</h3>
+
+<p>تابلت مناسب للدراسة والترفيه.</p>
+
+<div class="price">240 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+
+<div class="card-content">
+
+<h3>ساعة ذكية</h3>
+
+<p>ساعة لمتابعة الصحة والإشعارات.</p>
+
+<div class="price">120 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- الإكسسوارات -->
+
+<section id="accessories">
+
+<h2 class="title">الإكسسوارات</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+
+<div class="card-content">
+
+<h3>سماعات</h3>
+
+<p>سماعات احترافية بصوت نقي.</p>
+
+<div class="price">79 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9">
+
+<div class="card-content">
+
+<h3>باور بانك</h3>
+
+<p>بطارية متنقلة سريعة الشحن.</p>
+
+<div class="price">30 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1527814050087-3793815479db">
+
+<div class="card-content">
+
+<h3>ماوس لاسلكي</h3>
+
+<p>ماوس سريع ومريح للاستخدام.</p>
+
+<div class="price">20 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1583394838336-acd977736f90">
+
+<div class="card-content">
+
+<h3>كيبورد</h3>
+
+<p>كيبورد بإضاءة RGB مميزة.</p>
+
+<div class="price">35 JD</div>
+
+<a href="#cart" class="btn">أضف للسلة</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- عربة التسوق -->
+
+<section id="cart">
+
+<h2 class="title">عربة التسوق</h2>
+
+<div class="cart-section">
+
+<div class="cart-products">
+
+<div class="cart-item">
+<h3>لابتوب</h3>
+<p>السعر: 650 JD</p>
+</div>
+
+<div class="cart-item">
+<h3>هاتف ذكي</h3>
+<p>السعر: 299 JD</p>
+</div>
+
+<div class="cart-item">
+<h3>سماعات</h3>
+<p>السعر: 79 JD</p>
+</div>
+
+<div class="cart-item">
+<h3>باور بانك</h3>
+<p>السعر: 30 JD</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- طرق الدفع -->
+
+<section id="payment">
+
+<h2 class="title">طرق الدفع</h2>
+
+<div class="payments">
+
+<div class="pay">💳 Visa</div>
+<div class="pay">💳 MasterCard</div>
+<div class="pay">💵 الدفع نقداً</div>
+<div class="pay">📱 المحافظ الإلكترونية</div>
+
+</div>
+
+</section>
+
+<!-- المساعدة -->
+
+<section id="help">
+
+<h2 class="title">هل تحتاج مساعدة؟</h2>
+
+<div class="box">
+
+فريق دعم WEBINET جاهز لمساعدتك والإجابة
+عن جميع استفساراتك على مدار 24 ساعة.
+
+<br><br>
+
+<a href="#" class="btn">تواصل معنا</a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 WEBINET - جميع الحقوق محفوظة
+
+</footer>
+
+</body>
+</html> 
+</body>
+</html>
